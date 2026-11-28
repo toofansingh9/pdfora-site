@@ -1,5 +1,5 @@
 /* Hallmark · checked: 2026-11-28 · genre: modern-minimal (inferred) · copy: verbatim
- * floor: 0 FAIL except 49a (guide contents list wraps at 320px, left for the owner) · fixed: 10a, 25, 26a, 26b, 27, 30a, 34, 38iii, 39b, 40, 48, 63, 67, 73, 75 · structural: printed (44b about, 44c, 58, 59, 78, 79)
+ * floor: 0 FAIL, 0 REFLEX on 22 rendered pages (en, hi, ar, he, ja, ru, de) · fixed: 10a, 19 (English copy; legal text untouched), 25, 26a, 26b, 27, 30a, 34, 38iii, 39b, 40, 44b, 48, 49a, 63, 67, 73, 75 · structural: printed (44c, 58, 59, 78, 79, F20)
  * built: the project · redesign: polish · v2.0.0 */
 /* Hallmark · waive 49b · guide titles and source titles are whole article names, kept as written; a guide link runs two lines at most on a 320px phone · readers match these titles to the guide and the source they cite, and this polish keeps the copy verbatim */
 /* Hallmark · reworded "Organize 12 tools" to "Organize" · 38iii names it; the count now sits in its chip beside the head */
@@ -82,6 +82,7 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 .4em; letter-spacing: -.01em; }
 }
 .btn:hover { background: var(--green-dark); text-decoration: none; transform: translateY(-1px); }
 .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.btn { min-height: 44px; }   /* 39b: a 44px target */
 .btn.lg { padding: .95em 1.8em; font-size: 1.05rem; }
 .btn.ghost { background: var(--paper); color: var(--ink); border-color: var(--line); }
 .btn.ghost:hover { background: var(--bg); border-color: var(--muted); }
@@ -303,6 +304,7 @@ html[dir="rtl"] .nav, html[dir="rtl"] .trust, html[dir="rtl"] .actions { flex-di
 
 /* ---- long-form tool content ---- */
 .prose { max-width: 760px; margin: 40px auto 10px; color: var(--ink-soft); font-size: 1.02rem; line-height: 1.7; }
+.prose h1 { color: var(--ink); }   /* page titles on About, Contact, Privacy... were ink-soft */
 .prose h2 { color: var(--ink); font-size: 1.3rem; margin: 30px 0 10px; }
 .prose p { margin: 0 0 14px; }
 .prose ol, .prose ul { margin: 0 0 14px; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
@@ -404,6 +406,7 @@ html, body { overflow-x: clip; }                                    /* 34: no si
 h1, h2, h3 { text-wrap: balance; }
 .prose p, .faq p, .guide-summary { text-wrap: pretty; }
 .prose p, .prose li, .prose dd, .guide-summary { max-width: 62ch; }   /* 25: under 88 characters a line; heads, tables and the column stay as they were */
+html[dir="rtl"] .prose p, html[dir="rtl"] .prose li, html[dir="rtl"] .prose dd { max-width: 50ch; }   /* Arabic and Hebrew letters run narrower than the ch unit */
 .prose table { font-variant-numeric: tabular-nums; }
 @media (max-width: 380px) { .sources ul { font-size: .82rem; padding-left: 18px; } }   /* a long source title holds to two lines on a 320px phone */
 .status, .plan .price { font-variant-numeric: tabular-nums; }

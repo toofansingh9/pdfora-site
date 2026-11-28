@@ -202,7 +202,7 @@
     let arr = Array.prototype.slice.call(fileList || []);
     if (!arr.length) return;
     try { setStatus(T("Loading…")); await API.helpers.loadLibs(); setStatus(""); }
-    catch (e) { setStatus(T("Could not load the PDF engine — check your connection and retry."), "err"); return; }
+    catch (e) { setStatus(T("Could not load the PDF engine. Check your connection and retry."), "err"); return; }
     if (def.multiple === false) { state.files = []; arr = arr.slice(0, 1); }
     arr.forEach((f) => state.files.push({ file: f, id: Math.random().toString(36).slice(2) }));
     renderFiles();

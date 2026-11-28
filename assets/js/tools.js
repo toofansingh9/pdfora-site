@@ -658,7 +658,7 @@
         cur.push(i - 1);
       }
       if (cur.length) groups.push(cur);
-      if (groups.length < 2) throw new Error("That text marks 0 or 1 split points — nothing to split.");
+      if (groups.length < 2) throw new Error("That text marks 0 or 1 split points, so there is nothing to split.");
       const base = baseName(ctx.files[0].name); const items = [];
       for (let g = 0; g < groups.length; g++) {
         const out = await PDFDocument.create();
@@ -980,7 +980,7 @@
     await new Promise((res, rej) => {
       const s = document.createElement("script");
       s.src = qpdfBase() + "qpdf.js";
-      s.onload = res; s.onerror = () => rej(new Error(H.T("Could not load the encryption engine — check your connection and retry.")));
+      s.onload = res; s.onerror = () => rej(new Error(H.T("Could not load the encryption engine. Check your connection and retry.")));
       document.head.appendChild(s);
     });
     qpdfFactory = window.Module; // the qpdf.js build exposes its factory as a global "Module"
@@ -1048,7 +1048,7 @@
       const outBytes = r.q.FS.readFile("/out.pdf");
       ctx.progress(100);
       return { blob: blobFrom(outBytes), filename: baseName(ctx.files[0].name) + "-protected.pdf",
-        note: H.T("Encrypted with AES-256. Keep the password safe — it cannot be recovered.") };
+        note: H.T("Encrypted with AES-256. Keep the password safe: it cannot be recovered.") };
     },
   });
 
@@ -1062,9 +1062,9 @@
       ctx.status(H.T("Loading encryption engine…")); ctx.progress(15);
       const bytes = new Uint8Array(await H.readBuf(ctx.files[0]));
       const st = await pdfStatus(bytes);
-      if (st === 2) throw new Error(H.T("This PDF is not password-protected — there is nothing to remove."));
+      if (st === 2) throw new Error(H.T("This PDF is not password-protected, so there is nothing to remove."));
       if (st === 0 && !ctx.opts.pw) throw new Error(H.T("This PDF needs its open password. Enter it above and try again."));
-      if (st === 0 && !(await passwordOk(bytes, ctx.opts.pw))) throw new Error(H.T("Wrong password — the file was not unlocked."));
+      if (st === 0 && !(await passwordOk(bytes, ctx.opts.pw))) throw new Error(H.T("Wrong password. The file was not unlocked."));
       ctx.status(H.T("Removing protection…")); ctx.progress(55);
       const args = ["--decrypt", "/in.pdf", "/out.pdf"];
       if (ctx.opts.pw) args.unshift("--password=" + ctx.opts.pw);
