@@ -85,7 +85,7 @@
       const act = H.el("div", { class: "act" });
       const rl = H.el("button", { title: "Rotate left" }, "⟲");
       const rr = H.el("button", { title: "Rotate right" }, "⟳");
-      const del = H.el("button", { title: "Delete / restore" }, "🗑");
+      const del = H.el("button", { title: "Delete / restore", "aria-label": "Delete / restore" }, H.ic("trash"));
       rl.addEventListener("click", (e) => { e.stopPropagation(); item.rot -= 90; canvas.style.transform = "rotate(" + item.rot + "deg)"; });
       rr.addEventListener("click", (e) => { e.stopPropagation(); item.rot += 90; canvas.style.transform = "rotate(" + item.rot + "deg)"; });
       del.addEventListener("click", (e) => { e.stopPropagation(); item.deleted = !item.deleted; card.classList.toggle("del", item.deleted); });

@@ -24,6 +24,12 @@
     if (html != null) n.innerHTML = html;
     return n;
   };
+  // Lucide icons (ISC, lucide.dev), inline SVG in place of emoji; decorative, colour follows the text.
+  const ICONS = {"file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>", "download": "<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>", "trash": "<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>", "plus": "<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>", "hand": "<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/><path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\"/><path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"/><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>", "type": "<path d=\"M12 4v16\"/><path d=\"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2\"/><path d=\"M9 20h6\"/>", "signature": "<path d=\"m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284\"/><path d=\"M3 21h18\"/>", "image": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/>", "pen-tool": "<path d=\"m18 13-.654-4.736a4 4 0 00-2.756-3.266l-9.163-2.9a2 2 0 00-2.017.493l-.82.819a2 2 0 00-.492 2.017l2.9 9.163a4 4 0 003.266 2.756L13 18\"/><path d=\"M18.648 12.352a1.205 1.205 0 011.704 0l1.296 1.296a1.205 1.205 0 010 1.704l-6.296 6.296a1.205 1.205 0 01-1.704 0l-1.296-1.296a1.205 1.205 0 010-1.704z\"/><path d=\"m3 3 6.586 6.586\"/><circle cx=\"11\" cy=\"11\" r=\"2\"/>", "square-check": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"m16 9-5.5 5.5L8 12\"/>", "keyboard": "<path d=\"M10 8h.01\"/><path d=\"M12 12h.01\"/><path d=\"M14 8h.01\"/><path d=\"M16 12h.01\"/><path d=\"M18 8h.01\"/><path d=\"M6 8h.01\"/><path d=\"M7 16h10\"/><path d=\"M8 12h.01\"/><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/>", "rectangle-horizontal": "<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\"/>", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>"};
+  const ic = (name) => '<svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICONS[name] + '</svg>';
+  const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  // "a · b" from a translation becomes two spans, so no middle-dot meta string reaches the page.
+  const parts = (s) => String(s).split(/\s*·\s*/).map((p) => "<span>" + p + "</span>").join("");
   const fmtBytes = (b) => {
     if (b < 1024) return b + " B";
     if (b < 1048576) return (b / 1024).toFixed(1) + " KB";
@@ -102,7 +108,7 @@
 
   API.helpers = {
     T, TF,
-    $, el, fmtBytes, download, readBuf, parseRanges, renderPage, loadLibs,
+    $, el, ic, escH, parts, fmtBytes, download, readBuf, parseRanges, renderPage, loadLibs,
     get PDFLib() { return window.PDFLib; },
     get pdfjs() { return window.pdfjsLib; },
     get JSZip() { return window.JSZip; },
@@ -137,15 +143,15 @@
     // server-only notice
     if (def.engine === "server") {
       panel.appendChild(el("div", { class: "privacy-note", html:
-        "🌐 " + T("This tool converts your file through a secure online service. Larger files may take a little longer.") }));
+        ic("globe") + T("This tool converts your file through a secure online service. Larger files may take a little longer.") }));
     }
 
     // dropzone
     const accept = def.accept || "application/pdf";
     const drop = el("div", { class: "drop" });
     drop.innerHTML =
-      '<div class="ico">📄</div><div class="big">' + TF("Drop {what} here", { what: T(def.fileLabel || "PDF files") }) + "</div>" +
-      "<small>" + T("or click to choose · everything runs privately in your browser") + "</small>";
+      '<div class="ico">' + ic("file-text") + '</div><div class="big">' + TF("Drop {what} here", { what: T(def.fileLabel || "PDF files") }) + "</div>" +
+      "<small>" + parts(T("or click to choose · everything runs privately in your browser")) + "</small>";
     const input = el("input", { type: "file", accept, style: "display:none" });
     if (def.multiple !== false) input.setAttribute("multiple", "");
     drop.appendChild(input);
@@ -405,7 +411,7 @@
     if (out.items && out.items.length) {
       r.appendChild(el("p", { class: "muted" },
         TF("{n} files ready.", { n: out.items.length })));
-      const dl = el("button", { class: "btn lg" }, "⬇ " + T("Download all (.zip)"));
+      const dl = el("button", { class: "btn lg" }, ic("download") + T("Download all (.zip)"));
       dl.addEventListener("click", async () => {
         const zip = new window.JSZip();
         out.items.forEach((it) => zip.file(it.filename, it.blob));
@@ -415,7 +421,7 @@
       r.appendChild(dl);
       const list = el("div", { style: "margin-top:14px;display:flex;flex-direction:column;gap:8px" });
       out.items.slice(0, 50).forEach((it) => {
-        const b = el("button", { class: "btn ghost" }, "⬇ " + it.filename);
+        const b = el("button", { class: "btn ghost" }, ic("download") + escH(it.filename));
         b.addEventListener("click", () => download(it.blob, it.filename, it.type || "application/pdf"));
         list.appendChild(b);
       });
@@ -423,7 +429,7 @@
     } else {
       const note = out.note ? '<p class="muted">' + T(out.note) + "</p>" : "";
       r.insertAdjacentHTML("beforeend", note);
-      const dl = el("button", { class: "btn lg" }, "⬇ " + TF("Download {name}", { name: out.filename || T("result") }));
+      const dl = el("button", { class: "btn lg" }, ic("download") + escH(TF("Download {name}", { name: out.filename || T("result") })));
       dl.addEventListener("click", () => download(out.blob, out.filename, out.type || "application/pdf"));
       r.appendChild(dl);
     }

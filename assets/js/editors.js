@@ -9,6 +9,7 @@
   const H = API.helpers;
   const el = H.el;
   const T = H.T, TF = H.TF;
+  const ic = H.ic;
   const PL = () => H.PDFLib;
 
   function dataURLtoBytes(url) {
@@ -22,7 +23,7 @@
     root.innerHTML = "";
     const panel = el("div", { class: "panel" });
     const drop = el("div", { class: "drop" });
-    drop.innerHTML = '<div class="ico">📄</div><div class="big">' + TF("Drop {what} here", { what: T(label || "a PDF") }) +
+    drop.innerHTML = '<div class="ico">' + ic("file-text") + '</div><div class="big">' + TF("Drop {what} here", { what: T(label || "a PDF") }) +
       "</div><small>" + T("or click to choose · runs privately in your browser") + "</small>";
     const input = el("input", { type: "file", accept: "application/pdf", style: "display:none" });
     drop.appendChild(input); panel.appendChild(drop); root.appendChild(panel);
@@ -105,7 +106,7 @@
     const back = el("div", { class: "sig-back" });
     back.innerHTML =
       '<div class="sig-box"><h3>' + T("Add your signature") + '</h3>' +
-      '<div class="sig-tabs"><button class="ed-btn on" data-t="draw">✍️ ' + T("Draw") + '</button><button class="ed-btn" data-t="type">⌨️ ' + T("Type") + '</button></div>' +
+      '<div class="sig-tabs"><button class="ed-btn on" data-t="draw">' + ic("signature") + T("Draw") + '</button><button class="ed-btn" data-t="type">' + ic("keyboard") + T("Type") + '</button></div>' +
       '<canvas class="sig-pad" width="420" height="170"></canvas>' +
       '<input class="sig-type" placeholder="' + T("Your name") + '" style="display:none">' +
       '<div class="sig-actions"><button class="ed-btn" data-a="cancel">' + T("Cancel") + '</button>' +
@@ -153,7 +154,7 @@
     const status = el("span", { class: "status" });
     root.innerHTML = ""; root.appendChild(tb); root.appendChild(pages);
 
-    const tools = [["move", "🖐 " + T("Move")], ["text", "🔤 " + T("Text")], ["sign", "✍️ " + T("Signature")], ["image", "🖼 " + T("Image")], ["draw", "🖊 " + T("Draw")], ["white", "▭ " + T("Whiteout")]];
+    const tools = [["move", ic("hand") + T("Move")], ["text", ic("type") + T("Text")], ["sign", ic("signature") + T("Signature")], ["image", ic("image") + T("Image")], ["draw", ic("pen-tool") + T("Draw")], ["white", ic("rectangle-horizontal") + T("Whiteout")]];
     const btns = {};
     tools.forEach(([k, label]) => {
       const b = el("button", { class: "ed-btn" }, label);
@@ -168,7 +169,7 @@
     sizeIn.addEventListener("input", () => { size = parseInt(sizeIn.value, 10) || 18; });
     tb.appendChild(colorIn); tb.appendChild(sizeIn);
     tb.appendChild(el("span", { class: "ed-sep" }));
-    const saveBtn = el("button", { class: "ed-btn primary" }, "⬇ " + T("Save PDF"));
+    const saveBtn = el("button", { class: "ed-btn primary" }, ic("download") + T("Save PDF"));
     tb.appendChild(saveBtn); tb.appendChild(status);
 
     let metas;
@@ -275,13 +276,13 @@
     root.appendChild(el("div", { class: "ed-hint" }, T("Click on a page to drop a field. Drag to move, drag the corner to resize.")));
     root.appendChild(tb); root.appendChild(pages);
     const btns = {};
-    [["text", "🔤 " + T("Text field")], ["checkbox", "☑ " + T("Checkbox")], ["move", "🖐 " + T("Move")]].forEach(([k, l]) => {
+    [["text", ic("type") + T("Text field")], ["checkbox", ic("square-check") + T("Checkbox")], ["move", ic("hand") + T("Move")]].forEach(([k, l]) => {
       const b = el("button", { class: "ed-btn" }, l);
       b.addEventListener("click", () => { cur = k; Object.values(btns).forEach((x) => x.classList.remove("on")); b.classList.add("on"); });
       btns[k] = b; tb.appendChild(b);
     });
     btns.text.classList.add("on");
-    const saveBtn = el("button", { class: "ed-btn primary" }, "⬇ " + T("Save form"));
+    const saveBtn = el("button", { class: "ed-btn primary" }, ic("download") + T("Save form"));
     tb.appendChild(saveBtn); tb.appendChild(status);
 
     let metas;
@@ -353,14 +354,14 @@
     const list = el("div", { class: "wf-steps" });
     const add = el("div", { class: "wf-add" });
     const sel = el("select");
-    sel.appendChild(el("option", { value: "" }, "➕ " + T("Add a step…")));
+    sel.appendChild(el("option", { value: "" }, T("Add a step…")));
     Object.keys(WF_TOOLS).forEach((k) => sel.appendChild(el("option", { value: k }, T(WF_TOOLS[k]))));
     const addBtn = el("button", { class: "ed-btn" }, T("Add"));
     add.appendChild(sel); add.appendChild(addBtn);
     panel.appendChild(list); panel.appendChild(add);
 
     const drop = el("div", { class: "drop", style: "margin-top:18px" });
-    drop.innerHTML = '<div class="ico">📄</div><div class="big">' + T("Drop a PDF to run the workflow") + "</div><small>" + T("runs privately in your browser") + "</small>";
+    drop.innerHTML = '<div class="ico">' + ic("file-text") + '</div><div class="big">' + T("Drop a PDF to run the workflow") + "</div><small>" + T("runs privately in your browser") + "</small>";
     const input = el("input", { type: "file", accept: "application/pdf", style: "display:none" });
     drop.appendChild(input); panel.appendChild(drop);
     const runInfo = el("div", { class: "status", style: "display:block;margin-top:12px;text-align:center" });
