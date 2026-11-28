@@ -29,7 +29,7 @@
     drop.appendChild(input); panel.appendChild(drop); root.appendChild(panel);
     const handle = async (file) => {
       try { drop.querySelector("small").textContent = T("Loading engine…"); await H.loadLibs(); }
-      catch (e) { drop.querySelector("small").textContent = T("Could not load the PDF engine — check your connection."); return; }
+      catch (e) { drop.querySelector("small").textContent = T("Could not load the PDF engine. Check your connection."); return; }
       onFile(file);
     };
     ["mouseenter", "dragenter", "touchstart"].forEach((ev) =>
@@ -392,7 +392,7 @@
     async function runWorkflow(file) {
       if (!steps.length) { runInfo.textContent = T("Add at least one step first."); runInfo.className = "status err"; return; }
       try { runInfo.textContent = T("Loading engine…"); runInfo.className = "status"; await H.loadLibs(); }
-      catch (e) { runInfo.textContent = T("Could not load the PDF engine — check your connection."); runInfo.className = "status err"; return; }
+      catch (e) { runInfo.textContent = T("Could not load the PDF engine. Check your connection."); runInfo.className = "status err"; return; }
       let current = file;
       try {
         for (let i = 0; i < steps.length; i++) {
@@ -404,7 +404,7 @@
           current = new File([out.blob], "step" + i + ".pdf", { type: "application/pdf" });
         }
         H.download(current, baseName(file.name) + "-workflow.pdf");
-        runInfo.textContent = TF("Done ✓ — {n} steps applied.", { n: steps.length }); runInfo.className = "status ok";
+        runInfo.textContent = TF("Done ✓ {n} steps applied.", { n: steps.length }); runInfo.className = "status ok";
       } catch (e) { runInfo.textContent = T(e.message || "Workflow failed"); runInfo.className = "status err"; }
     }
   }
